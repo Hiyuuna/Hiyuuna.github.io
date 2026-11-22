@@ -1,16 +1,31 @@
-// 스크롤하면 섹션이 아래에서 올라오게
+// 다크 모드 전환 (기본은 기기 설정, 버튼을 누르면 고른 값을 기억)
+function isDark() {
+  var t = document.documentElement.getAttribute('data-theme');
+  if (t) return t === 'dark';
+  return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+}
+function syncTheme() {
+  var dark = isDark();
+  document.querySelectorAll('.theme-btn .t').forEach(function (el) {
+    el.setAttribute('data-ko', dark ? '라이트' : '다크');
+    el.setAttribute('data-en', dark ? 'Light' : 'Dark');
+    el.textContent = el.getAttribute(document.documentElement.lang === 'en' ? 'data-en' : 'data-ko');
+  });
+  document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.setAttribute('content', dark ? '#0d1117' : '#ffffff'); });
+}
 (function () {
-  var items = document.querySelectorAll('.reveal');
-  function showAll() { items.forEach(function (el) { el.classList.add('show'); }); }
-  if (!('IntersectionObserver' in window)) { showAll(); return; }
-  var io = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); }
+  document.querySelectorAll('.theme-btn').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var next = isDark() ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('site-theme', next); } catch (e) {}
+      syncTheme();
     });
-  }, { threshold: 0.1 });
-  items.forEach(function (el) { io.observe(el); });
-  // 혹시 감지가 안 되는 환경이면 3초 뒤 전부 보이게
-  setTimeout(showAll, 3000);
+  });
+  if (window.matchMedia) {
+    var mq = window.matchMedia('(prefers-color-scheme: dark)');
+    if (mq.addEventListener) mq.addEventListener('change', syncTheme);
+  }
 })();
 
 // 언어 전환 (한국어 / English)
@@ -19,6 +34,7 @@ var SITE_LANG = 'ko';
   var root = document.documentElement;
   var nodes = document.querySelectorAll('.t');
   nodes.forEach(function (el) { el.setAttribute('data-ko', el.innerHTML); });
+  syncTheme();
   function apply(lang) {
     SITE_LANG = lang;
     nodes.forEach(function (el) { el.innerHTML = lang === 'en' ? el.getAttribute('data-en') : el.getAttribute('data-ko'); });
@@ -26,11 +42,13 @@ var SITE_LANG = 'ko';
     var t = root.getAttribute('data-title-' + lang); if (t) document.title = t;
     root.classList.toggle('is-en', lang === 'en');
     try { localStorage.setItem('site-lang', lang); } catch (e) {}
+    syncTheme();
   }
   var saved = null;
   try { saved = localStorage.getItem('site-lang'); } catch (e) {}
   var start = saved || ((navigator.language || 'ko').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
   apply(start);
+  syncTheme();
   document.querySelectorAll('.lang-btn').forEach(function (b) {
     b.addEventListener('click', function () { apply(SITE_LANG === 'en' ? 'ko' : 'en'); });
   });
