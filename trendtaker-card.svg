@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="340" viewBox="0 0 840 340">
+  <defs>
+    <linearGradient id="brand" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#4dabf7"/>
+      <stop offset="1" stop-color="#38d9a9"/>
+    </linearGradient>
+    <style>
+      text { font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Noto Sans CJK KR", "Segoe UI", sans-serif; }
+      .title { font-size: 30px; font-weight: 700; fill: #f0f6fc; }
+      .sub { font-size: 15px; fill: #8b949e; }
+      .node { font-size: 14px; font-weight: 600; fill: #f0f6fc; }
+      .note { font-size: 11.5px; fill: #8b949e; }
+      .big { font-size: 17px; font-weight: 700; fill: url(#brand); }
+      .small { font-size: 12px; fill: #8b949e; }
+      .chip { font-size: 12px; fill: #c9d1d9; }
+      .fade { opacity: 0; animation: in 0.6s ease-out forwards; }
+      .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.3s; } .d3 { animation-delay: 0.5s; }
+      .d4 { animation-delay: 0.7s; } .d5 { animation-delay: 0.9s; } .d6 { animation-delay: 1.2s; }
+      .d7 { animation-delay: 1.4s; } .d8 { animation-delay: 1.6s; } .d9 { animation-delay: 1.9s; }
+      @keyframes in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+  </defs>
+
+  <rect x="0.5" y="0.5" width="839" height="339" rx="14" fill="#0d1117" stroke="#30363d"/>
+
+  <g transform="translate(32 26) scale(0.72)">
+    <polygon points="6,58 6,44 20,31 34,36 58,10 58,58" fill="url(#brand)"/>
+    <polyline points="6,44 20,31 34,36 58,10" fill="none" stroke="#38d9a9" stroke-width="4.5"/>
+  </g>
+  <text class="title" x="86" y="62">trendtaker</text>
+  <text class="sub" x="32" y="100">GitHub 트렌드를 매일 수집하고, Lucene으로 검색하는 서비스</text>
+
+  <line x1="96" y1="162" x2="752" y2="162" stroke="#30363d" stroke-width="2"/>
+
+  <g class="fade d1">
+    <rect x="32" y="140" width="128" height="44" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text class="node" x="96" y="167" text-anchor="middle">GitHub API</text>
+    <text class="note" x="96" y="204" text-anchor="middle">검색·리포 정보</text>
+  </g>
+  <g class="fade d2">
+    <rect x="196" y="140" width="128" height="44" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text class="node" x="260" y="167" text-anchor="middle">수집</text>
+    <text class="note" x="260" y="204" text-anchor="middle">매일 00:00 UTC</text>
+  </g>
+  <g class="fade d3">
+    <rect x="360" y="140" width="128" height="44" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text class="node" x="424" y="167" text-anchor="middle">MySQL</text>
+    <text class="note" x="424" y="204" text-anchor="middle">일별 스냅샷</text>
+  </g>
+  <g class="fade d4">
+    <rect x="524" y="140" width="128" height="44" rx="10" fill="#161b22" stroke="#30363d"/>
+    <text class="node" x="588" y="167" text-anchor="middle">Lucene 인덱스</text>
+    <text class="note" x="588" y="204" text-anchor="middle">BM25 + 별 증가량</text>
+  </g>
+  <g class="fade d5">
+    <rect x="688" y="140" width="128" height="44" rx="10" fill="url(#brand)"/>
+    <text class="node" x="752" y="167" text-anchor="middle" style="fill:#0d1117">검색 API · 웹</text>
+    <text class="note" x="752" y="204" text-anchor="middle">순위·급상승·추이</text>
+  </g>
+
+  <g fill="#38d9a9">
+    <circle r="4" cy="162"><animate attributeName="cx" values="160;196" dur="1.2s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.2s" begin="0s" repeatCount="indefinite"/></circle>
+    <circle r="4" cy="162"><animate attributeName="cx" values="324;360" dur="1.2s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.2s" begin="0.3s" repeatCount="indefinite"/></circle>
+    <circle r="4" cy="162"><animate attributeName="cx" values="488;524" dur="1.2s" begin="0.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.2s" begin="0.6s" repeatCount="indefinite"/></circle>
+    <circle r="4" cy="162"><animate attributeName="cx" values="652;688" dur="1.2s" begin="0.9s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="1.2s" begin="0.9s" repeatCount="indefinite"/></circle>
+  </g>
+
+  <line x1="32" y1="226" x2="808" y2="226" stroke="#21262d"/>
+
+  <g class="fade d6">
+    <text class="big" x="32" y="256">매일 자동 수집</text>
+    <text class="small" x="32" y="276">자동 배포 · 실패 시 롤백 · 일일 백업</text>
+  </g>
+  <g class="fade d7">
+    <text class="big" x="300" y="256">랭킹 비교</text>
+    <text class="small" x="300" y="276">글자 일치(BM25) vs 별 증가량 반영</text>
+  </g>
+  <g class="fade d8">
+    <text class="big" x="568" y="256">nDCG@10 0.913</text>
+    <text class="small" x="568" y="276">질의 15개 · AI 7종 교차채점</text>
+  </g>
+
+  <g class="fade d9">
+    <text class="chip" x="32" y="316">Kotlin  ·  Spring Boot  ·  Lucene  ·  MySQL  ·  React  ·  Docker  ·  GitHub Actions  ·  Azure</text>
+  </g>
+</svg>

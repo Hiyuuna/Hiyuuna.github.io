@@ -6,7 +6,7 @@
   --text: #1f2328;
   --sub: #59636e;
   --line: #d8dee4;
-  --link: #7c3aed;
+  --link: #1c7ed6;
   --line-strong: #afb8c1;
   --ok: #1a7f37;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Noto Sans KR", Helvetica, Arial, sans-serif;
@@ -20,7 +20,7 @@
     --text: #f0f6fc;
     --sub: #9198a1;
     --line: #2f353d;
-    --link: #b08cff;
+    --link: #4dabf7;
     --line-strong: #656c76;
     --ok: #3fb950;
     color-scheme: dark;
@@ -32,7 +32,7 @@
   --text: #f0f6fc;
   --sub: #9198a1;
   --line: #2f353d;
-  --link: #b08cff;
+  --link: #4dabf7;
   --line-strong: #656c76;
   --ok: #3fb950;
   color-scheme: dark;
