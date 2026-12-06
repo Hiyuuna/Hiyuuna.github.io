@@ -147,6 +147,28 @@ li + li { margin-top: 4px; }
   .menu .theme-btn + .lang-btn { margin-left: -4px; }
 }
 
+/* ===== 작은 화면 목차 (☰) ===== */
+.side-toggle, .side-close { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; padding: 0; background: none; border: 0; border-radius: 6px; color: var(--text); cursor: pointer; flex-shrink: 0; }
+.side-toggle svg, .side-close svg { width: 20px; height: 20px; }
+.side-toggle:hover, .side-close:hover { background: var(--soft); }
+.topbar-in.has-toggle { justify-content: flex-start; }
+.topbar-in.has-toggle .side-toggle { margin-left: -8px; margin-right: -8px; }
+.topbar-in.has-toggle .menu { margin-left: auto; }
+.side-backdrop { position: fixed; inset: 0; z-index: 25; background: rgba(0, 0, 0, .35); opacity: 0; pointer-events: none; transition: opacity .2s; }
+@media (max-width: 1023.98px) {
+  .sidebar.drawer { display: block; position: fixed; top: 0; bottom: 0; left: 0; z-index: 30; width: min(280px, 82vw); overflow: auto; padding: 10px 22px 32px; background: var(--bg); border-right: 1px solid var(--line); font-size: 15px; transform: translateX(-100%); visibility: hidden; transition: transform .2s ease, visibility .2s; }
+  body.side-open .sidebar.drawer { transform: none; visibility: visible; }
+  body.side-open .side-backdrop { opacity: 1; pointer-events: auto; }
+  body.side-open { overflow: hidden; }
+  .sidebar.drawer .side-close { margin: 0 0 8px -8px; }
+  .sidebar.drawer .side-group { margin-bottom: 22px; }
+  .sidebar.drawer .side-title { font-size: 13px; font-weight: 600; color: var(--text); margin: 0 0 6px; }
+  .sidebar.drawer a { display: block; color: var(--sub); padding: 7px 0; }
+}
+@media (min-width: 1024px) {
+  .side-toggle, .side-close, .side-backdrop { display: none; }
+}
+
 /* ===== 아이패드 세로 (768px~) ===== */
 @media (min-width: 768px) {
   .layout, .topbar-in, .footer-in { padding-left: 32px; padding-right: 32px; }

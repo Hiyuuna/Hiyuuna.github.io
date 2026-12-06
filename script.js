@@ -82,3 +82,37 @@ var SITE_LANG = 'ko';
     });
   });
 })();
+
+// 작은 화면 목차 (☰ 버튼으로 열고 닫기)
+(function () {
+  var side = document.querySelector('.sidebar');
+  var bar = document.querySelector('.topbar-in');
+  if (!side || !bar) return;
+  side.classList.add('drawer');
+  if (!side.id) side.id = 'site-sidebar';
+  var btn = document.createElement('button');
+  btn.type = 'button'; btn.className = 'side-toggle';
+  btn.setAttribute('aria-label', 'Open menu');
+  btn.setAttribute('aria-controls', side.id);
+  btn.setAttribute('aria-expanded', 'false');
+  btn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+  bar.insertBefore(btn, bar.firstChild);
+  bar.classList.add('has-toggle');
+  var close = document.createElement('button');
+  close.type = 'button'; close.className = 'side-close';
+  close.setAttribute('aria-label', 'Close menu');
+  close.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/></svg>';
+  side.insertBefore(close, side.firstChild);
+  var dim = document.createElement('div');
+  dim.className = 'side-backdrop';
+  document.body.appendChild(dim);
+  function set(open) {
+    document.body.classList.toggle('side-open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { set(!document.body.classList.contains('side-open')); });
+  close.addEventListener('click', function () { set(false); });
+  dim.addEventListener('click', function () { set(false); });
+  side.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
