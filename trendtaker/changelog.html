@@ -75,12 +75,12 @@ details.release > summary:hover h2 { text-decoration: underline; text-underline-
     </ul>
     <h3><span class="t" data-en="Fixes">수정</span></h3>
     <ul>
-      <li><span class="t" data-en="Restored the executable bit of &lt;code&gt;deploy/backup.sh&lt;/code&gt; and &lt;code&gt;scripts/restore-test.sh&lt;/code&gt;. Cron runs the backup script directly, so the next backup would have failed."><code>deploy/backup.sh</code>와 <code>scripts/restore-test.sh</code>의 실행 권한을 되돌렸습니다. cron이 백업 스크립트를 직접 실행하므로, 그대로 두면 다음 백업이 실패할 뻔했습니다.</span></li>
+      <li><span class="t" data-en="Restored the executable bit of &lt;code&gt;deploy/backup.sh&lt;/code&gt; and &lt;code&gt;scripts/restore-test.sh&lt;/code&gt;, which had been lost in an earlier commit."><code>deploy/backup.sh</code>와 <code>scripts/restore-test.sh</code>의 실행 권한을 되돌렸습니다. 이전 커밋에서 빠졌던 권한입니다.</span></li>
     </ul>
     <h3><span class="t" data-en="Operations">운영</span></h3>
     <ul>
-      <li><span class="t" data-en="Added an Nginx reverse proxy configuration (&lt;code&gt;deploy/nginx/trendtaker.conf&lt;/code&gt;): HTTPS with HSTS, 10 requests per second per IP (burst 20, then 429), and &lt;code&gt;/collect&lt;/code&gt; blocked from outside.">Nginx 리버스 프록시 설정(<code>deploy/nginx/trendtaker.conf</code>)을 추가했습니다: HSTS를 켠 HTTPS, IP당 초당 10요청(버스트 20, 넘으면 429), 외부에서 <code>/collect</code> 차단.</span></li>
-      <li><span class="t" data-en="Backups are also uploaded to Cloudflare R2 with rclone when &lt;code&gt;.env.backup&lt;/code&gt; sets &lt;code&gt;BACKUP_REMOTE&lt;/code&gt;. Each backup now has a &lt;code&gt;.counts&lt;/code&gt; file with the row count of each table."><code>.env.backup</code>에 <code>BACKUP_REMOTE</code>를 설정하면 백업을 rclone으로 Cloudflare R2에도 올립니다. 백업마다 테이블별 행 수를 담은 <code>.counts</code> 파일이 생깁니다.</span></li>
+      <li><span class="t" data-en="Added an Nginx reverse proxy configuration (&lt;code&gt;deploy/nginx/trendtaker.conf&lt;/code&gt;): HTTPS, HSTS and per-IP rate limiting.">Nginx 리버스 프록시 설정(<code>deploy/nginx/trendtaker.conf</code>)을 추가했습니다: HTTPS, HSTS, IP별 요청 제한.</span></li>
+      <li><span class="t" data-en="Backups are also uploaded to Cloudflare R2 with rclone. Each backup now has a &lt;code&gt;.counts&lt;/code&gt; file with the row count of each table.">백업을 rclone으로 Cloudflare R2에도 올립니다. 백업마다 테이블별 행 수를 담은 <code>.counts</code> 파일이 생깁니다.</span></li>
       <li><span class="t" data-en="Added a restore rehearsal (&lt;code&gt;scripts/restore-test.sh&lt;/code&gt;). It downloads the latest backup from R2, restores it into a temporary MySQL 8.4 container and compares the row counts with the &lt;code&gt;.counts&lt;/code&gt; file.">복구 리허설(<code>scripts/restore-test.sh</code>)을 추가했습니다. R2에서 최신 백업을 내려받아 임시 MySQL 8.4 컨테이너에 복구하고, 행 수를 <code>.counts</code> 파일과 비교합니다.</span></li>
       <li><span class="t" data-en="Added Dependabot for Gradle, npm, Docker and GitHub Actions, checked monthly. Kotlin 2.4.30 and later is ignored until CodeQL supports it. (#20)">Gradle, npm, Docker, GitHub Actions에 Dependabot을 추가했습니다(매월 확인). Kotlin 2.4.30 이후 버전은 CodeQL이 지원할 때까지 무시합니다. (#20)</span></li>
     </ul>
@@ -91,7 +91,7 @@ details.release > summary:hover h2 { text-decoration: underline; text-underline-
     <h3><span class="t" data-en="Known limitations">알려진 제한</span></h3>
     <ul>
       <li><span class="t" data-en="The Nginx configuration is not deployed yet. HTTPS needs the DNS record and a certificate first.">Nginx 설정은 아직 배포하지 않았습니다. HTTPS를 쓰려면 DNS 레코드와 인증서가 먼저 필요합니다.</span></li>
-      <li><span class="t" data-en="The rclone package in Ubuntu 24.04 (1.60.1) gets 501 from R2 on its check after each upload. Use the official rclone release (tested with 1.76.0).">Ubuntu 24.04의 rclone 패키지(1.60.1)는 업로드 후 확인 단계에서 R2로부터 501을 받습니다. rclone 공식 릴리스를 쓰세요(1.76.0으로 테스트).</span></li>
+      <li><span class="t" data-en="Older rclone versions fail R2's check after each upload. Use a recent official rclone release.">오래된 rclone은 업로드 후 R2의 확인 단계에서 실패합니다. 최신 rclone 공식 릴리스를 쓰세요.</span></li>
     </ul>
   </details>
   <details class="release" id="v0-5-0">
@@ -117,7 +117,7 @@ details.release > summary:hover h2 { text-decoration: underline; text-underline-
     </ul>
     <h3><span class="t" data-en="Operations">운영</span></h3>
     <ul>
-      <li><span class="t" data-en="Added a daily MySQL backup (&lt;code&gt;deploy/backup.sh&lt;/code&gt;) at 00:40 UTC. A dump is kept only after it passes gzip, completion and table checks, and backups older than 7 days are removed. (#12)">매일 UTC 00:40에 MySQL 백업(<code>deploy/backup.sh</code>)을 합니다. 덤프는 gzip·완료·테이블 검사를 통과해야 남기고, 7일 넘은 백업은 지웁니다. (#12)</span></li>
+      <li><span class="t" data-en="Added a daily MySQL backup (&lt;code&gt;deploy/backup.sh&lt;/code&gt;). A dump is kept only after it passes gzip, completion and table checks, and backups older than 7 days are removed. (#12)">매일 MySQL 백업(<code>deploy/backup.sh</code>)을 합니다. 덤프는 gzip·완료·테이블 검사를 통과해야 남기고, 7일 넘은 백업은 지웁니다. (#12)</span></li>
     </ul>
     <h3><span class="t" data-en="Other">기타</span></h3>
     <ul>
@@ -159,7 +159,7 @@ details.release > summary:hover h2 { text-decoration: underline; text-underline-
     </ul>
     <h3><span class="t" data-en="Operations">운영</span></h3>
     <ul>
-      <li><span class="t" data-en="Added a deploy script (&lt;code&gt;deploy/auto-deploy.sh&lt;/code&gt;). Every 5 minutes it checks for a new image and deploys it, and rolls back to the previous image if &lt;code&gt;/status&lt;/code&gt; does not respond. It does not deploy during the collection window (UTC 00:00 to 00:29).">배포 스크립트(<code>deploy/auto-deploy.sh</code>)를 추가했습니다. 5분마다 새 이미지를 확인해 배포하고, <code>/status</code>가 응답하지 않으면 이전 이미지로 되돌립니다. 수집 시간대(UTC 00:00~00:29)에는 배포하지 않습니다.</span></li>
+      <li><span class="t" data-en="Added a deploy script (&lt;code&gt;deploy/auto-deploy.sh&lt;/code&gt;). Every 5 minutes it checks for a new image and deploys it, and rolls back to the previous image if &lt;code&gt;/status&lt;/code&gt; does not respond. It does not deploy while collection is running.">배포 스크립트(<code>deploy/auto-deploy.sh</code>)를 추가했습니다. 5분마다 새 이미지를 확인해 배포하고, <code>/status</code>가 응답하지 않으면 이전 이미지로 되돌립니다. 수집 중에는 배포하지 않습니다.</span></li>
       <li><span class="t" data-en="Added Kubernetes manifests in &lt;code&gt;k8s/&lt;/code&gt;, checked on kind. The app used to start before MySQL and restart three times; an init container now waits for MySQL. (#8)"><code>k8s/</code>에 Kubernetes 매니페스트를 추가했고 kind에서 확인했습니다. 예전에는 앱이 MySQL보다 먼저 떠서 세 번 재시작했는데, 이제 init 컨테이너가 MySQL을 기다립니다. (#8)</span></li>
     </ul>
     <h3><span class="t" data-en="Documentation">문서</span></h3>
@@ -191,7 +191,7 @@ details.release > summary:hover h2 { text-decoration: underline; text-underline-
     <ul>
       <li><span class="t" data-en="Finds repositories created in the last 30 days with at least 50 stars through the GitHub search API and stores them.">GitHub 검색 API로 최근 30일 안에 생성되고 스타가 50개 이상인 레포를 찾아 저장합니다.</span></li>
       <li><span class="t" data-en="Stores the stars, forks and open issues of tracked repositories every day in &lt;code&gt;repo_snapshots&lt;/code&gt;.">추적 중인 레포의 스타·포크·열린 이슈 수를 매일 <code>repo_snapshots</code>에 저장합니다.</span></li>
-      <li><span class="t" data-en="Collects automatically every day at UTC 00:05 and records each run in &lt;code&gt;collect_runs&lt;/code&gt;.">매일 UTC 00:05에 자동으로 수집하고, 실행마다 <code>collect_runs</code>에 기록합니다.</span></li>
+      <li><span class="t" data-en="Collects automatically every day and records each run in &lt;code&gt;collect_runs&lt;/code&gt;.">매일 자동으로 수집하고, 실행마다 <code>collect_runs</code>에 기록합니다.</span></li>
       <li><span class="t" data-en="&lt;code&gt;GET /trending&lt;/code&gt; returns the repositories that gained the most stars in a day."><code>GET /trending</code>은 하루 동안 스타를 가장 많이 얻은 레포를 돌려줍니다.</span></li>
       <li><span class="t" data-en="&lt;code&gt;GET /status&lt;/code&gt; returns the version and the result of the last collection."><code>GET /status</code>는 버전과 마지막 수집 결과를 돌려줍니다.</span></li>
       <li><span class="t" data-en="Added a CLI that prints the ranking as a table in the terminal (&lt;code&gt;cli/&lt;/code&gt;).">터미널에 순위를 표로 출력하는 CLI(<code>cli/</code>)를 추가했습니다.</span></li>
