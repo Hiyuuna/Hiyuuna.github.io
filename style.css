@@ -186,3 +186,7 @@ li + li { margin-top: 4px; }
   .sidebar a { display: block; color: var(--sub); padding: 3px 0; }
   .sidebar a:hover { color: var(--link); text-decoration: none; }
 }
+
+/* 다른 사이트로 나가는 사이드바 링크: 밑줄과 ↗ 표시 */
+.sidebar a[href^="http"] { text-decoration: underline; text-underline-offset: 3px; }
+.sidebar a[href^="http"]::after { content: " ↗"; font-size: .85em; }
