@@ -42,6 +42,8 @@ details.release > summary:hover h2 { text-decoration: underline; text-underline-
     <a href="https://github.com/Hiyuuna/trendtaker/blob/main/CHANGELOG.md">CHANGELOG.md</a>
   </div>
   <div class="side-group"><p class="side-title"><span class="t" data-en="Versions">버전</span></p>
+    <a href="#v0-8-0">0.8.0</a>
+    <a href="#v0-7-0">0.7.0</a>
     <a href="#v0-6-0">0.6.0</a>
     <a href="#v0-5-0">0.5.0</a>
     <a href="#v0-4-0">0.4.0</a>
@@ -56,8 +58,97 @@ details.release > summary:hover h2 { text-decoration: underline; text-underline-
   <h1><span class="t" data-en="Release notes">릴리스 노트</span></h1>
   <p class="lead"><span class="t" data-en="Updates by version">버전별 업데이트</span></p>
 
-  <details class="release" id="v0-6-0" open>
-    <summary class="release-head"><span class="caret" aria-hidden="true"></span><h2>0.6.0</h2><span class="badge-soft"><span class="t" data-en="Latest">최신</span></span><span class="release-date-inline">2026-12-06</span><a class="badge-soft" href="https://github.com/Hiyuuna/trendtaker/releases/tag/v0.6.0" style="margin-left:auto">GitHub</a></summary>
+  <details class="release" id="v0-8-0" open>
+    <summary class="release-head"><span class="caret" aria-hidden="true"></span><h2>0.8.0</h2><span class="badge-soft"><span class="t" data-en="Upcoming">예정</span></span></summary>
+    <h3><span class="t" data-en="Highlights">주요 변경</span></h3>
+    <ul>
+      <li><span class="t" data-en="Three picks a day. The repo of the day is now three repositories, opened 6 hours apart.">하루 세 개 픽. 오늘의 리포가 6시간 간격으로 열리는 리포 세 개가 됩니다.</span></li>
+      <li><span class="t" data-en="Save repositories without a GitHub star. Save with ♡, follow their gains in the Saved tab, and keep a private note. No account needed.">GitHub 별 없이 리포 담기. ♡로 담고, 담은 탭에서 증가를 따라가고, 나만 보는 메모를 남깁니다. 계정이 필요 없습니다.</span></li>
+      <li><span class="t" data-en="Optional accounts, off by default. Username and password only, no email, to carry your saved list across devices.">선택형 계정, 기본은 꺼짐. 이메일 없이 아이디와 비밀번호만으로, 담은 목록을 여러 기기에서 이어 봅니다.</span></li>
+      <li><span class="t" data-en="Community tab. Notices, suggestions, Q&amp;A and repository requests.">소통 탭. 공지, 건의, Q&A, 리포 제보.</span></li>
+      <li><span class="t" data-en="This week&#x27;s keywords, Most starred and Rising Stars beside the rankings.">순위 옆에 이번 주 키워드, 모스트 스타드, 라이징 스타.</span></li>
+      <li><span class="t" data-en="Fewer GitHub API calls. Unchanged repositories come back as 304 with ETag and do not count against the hourly limit.">GitHub API 호출 감소. 바뀌지 않은 리포는 ETag로 304가 와서 시간당 한도에 들어가지 않습니다.</span></li>
+    </ul>
+    <h3><span class="t" data-en="Rankings and data">순위와 데이터</span></h3>
+    <ul>
+      <li><span class="t" data-en="Repository insights API: unusual star days, trend slope, next-day estimate, rise start (CUSUM), similar repositories.">리포 분석 API: 이상하게 많이 늘어난 날, 추세 기울기, 다음 날 추정, 상승 시작일(CUSUM), 비슷한 리포.</span></li>
+      <li><span class="t" data-en="Search suggestions and spelling suggestions, topic RSS feed.">검색 자동완성과 오타 교정, 토픽 RSS 피드.</span></li>
+      <li><span class="t" data-en="Ranking items include language, topics and description.">순위 항목에 언어, 토픽, 설명이 들어갑니다.</span></li>
+      <li><span class="t" data-en="Topics moved to a &lt;code&gt;repo_topics&lt;/code&gt; table.">토픽을 <code>repo_topics</code> 테이블로 옮겼습니다.</span></li>
+      <li><span class="t" data-en="The star chart shows the period before collection as a dashed line (off by default, &lt;code&gt;BACKFILL_CRON&lt;/code&gt;).">별 추이 그래프에 수집 전 구간을 점선으로 보여 줍니다(기본 꺼짐, <code>BACKFILL_CRON</code>).</span></li>
+      <li><span class="t" data-en="Trending topics no longer collapse into one or two large groups.">트렌딩 토픽이 한두 개의 큰 묶음으로 뭉치지 않습니다.</span></li>
+    </ul>
+    <h3><span class="t" data-en="Collection">수집</span></h3>
+    <ul>
+      <li><span class="t" data-en="When the API limit is hit, repositories with larger recent gains go first, and the longest-waiting ones get a share.">API 한도에 걸리면 최근 증가가 큰 리포부터, 오래 기다린 리포에도 몫을 줍니다.</span></li>
+      <li><span class="t" data-en="Transient GitHub errors are retried once; inactive repositories are rechecked weekly.">일시적인 GitHub 오류는 한 번 더 시도하고, 쉬는 리포는 일주일마다 다시 확인합니다.</span></li>
+    </ul>
+    <h3><span class="t" data-en="Operations">운영</span></h3>
+    <ul>
+      <li><span class="t" data-en="Slack is split into a log channel and an alert channel; a watchdog runs outside the app.">Slack을 기록 채널과 장애 채널로 나누고, 앱 밖에서 감시 스크립트가 돕니다.</span></li>
+      <li><span class="t" data-en="Slow query log, Metabase setup with a read-only user, Nginx config check.">느린 쿼리 기록, 읽기 전용 계정을 쓰는 Metabase 설정, Nginx 설정 비교.</span></li>
+      <li><span class="t" data-en="Per-API p50, p95, p99 and server resources every minute, cache hit rates, k6 load test, a morning Slack summary.">API별 p50, p95, p99와 서버 자원을 1분마다, 캐시 적중률, k6 부하 테스트, 아침 Slack 요약.</span></li>
+    </ul>
+    <h3><span class="t" data-en="Breaking changes">호환되지 않는 변경</span></h3>
+    <ul>
+      <li><span class="t" data-en="The &lt;code&gt;V12&lt;/code&gt; migration removes the &lt;code&gt;repositories.topics&lt;/code&gt; JSON column. API responses are unchanged, but anything reading that column directly must use &lt;code&gt;repo_topics&lt;/code&gt;."><code>V12</code> 마이그레이션이 <code>repositories.topics</code> JSON 칸을 지웁니다. API 응답은 같지만, 그 칸을 직접 읽던 곳은 <code>repo_topics</code>를 써야 합니다.</span></li>
+    </ul>
+  </details>
+  <details class="release" id="v0-7-0" open>
+    <summary class="release-head"><span class="caret" aria-hidden="true"></span><h2>0.7.0</h2><span class="badge-soft"><span class="t" data-en="Latest">최신</span></span><span class="release-date-inline">2026-12-09</span><a class="badge-soft" href="https://github.com/Hiyuuna/trendtaker/releases/tag/v0.7.0" style="margin-left:auto">GitHub</a></summary>
+    <h3><span class="t" data-en="Features">새로운 기능</span></h3>
+    <ul>
+      <li><span class="t" data-en="Added a repository detail view (&lt;code&gt;/repos/{owner}/{name}&lt;/code&gt;): today&#x27;s, this week&#x27;s and this month&#x27;s rank, a star chart and daily ranks for the last 30 days.">리포 상세 화면(<code>/repos/{owner}/{name}</code>)을 추가했습니다: 오늘, 이번 주, 이번 달 순위와 별 추이 그래프, 최근 30일 일별 순위.</span></li>
+      <li><span class="t" data-en="Trending topics now show how many top 100 repositories had each topic last week compared with this week.">트렌딩 토픽에 각 토픽이 지난주와 이번 주 상위 100개 중 몇 개에 있었는지 보여 줍니다.</span></li>
+      <li><span class="t" data-en="Added a display language switch (KO, EN, KO/EN) to the web UI. The choice is saved in the browser.">웹 UI에 표시 언어 전환(KO, EN, KO/EN)을 추가했습니다. 선택은 브라우저에 저장됩니다.</span></li>
+      <li><span class="t" data-en="Added a new repos filter to the rankings (&lt;code&gt;new=true&lt;/code&gt;): only repositories created within the last 30 days are ranked, and previous ranks are compared within the same filter.">순위에 새 리포 필터(<code>new=true</code>)를 추가했습니다: 최근 30일 안에 만든 리포만 순위에 올리고, 이전 순위도 같은 필터 안에서 비교합니다.</span></li>
+      <li><span class="t" data-en="Added a weekly language ranking (&lt;code&gt;/trending/languages/weekly&lt;/code&gt;): how many of this week&#x27;s top 100 repositories use each language, compared with last week. It is shown above the trending topics.">주간 언어 순위(<code>/trending/languages/weekly</code>)를 추가했습니다: 이번 주 상위 100개 중 각 언어를 쓰는 리포 수를 지난주와 비교합니다. 트렌딩 토픽 위에 보입니다.</span></li>
+      <li><span class="t" data-en="The repository detail view lists up to 5 repositories from the same topic group this week (Trending together).">리포 상세 화면에 이번 주 같은 토픽 묶음의 리포를 최대 5개까지 보여 줍니다(함께 뜨는 리포).</span></li>
+      <li><span class="t" data-en="Added a small theme button next to the language switch. It switches between light and dark in one click, follows the system setting until it is used, and the choice is saved in the browser.">언어 전환 옆에 작은 테마 버튼을 추가했습니다. 한 번 누르면 라이트와 다크가 바뀌고, 누르기 전까지는 시스템 설정을 따르며, 선택은 브라우저에 저장됩니다.</span></li>
+    </ul>
+    <h3><span class="t" data-en="Improvements">개선</span></h3>
+    <ul>
+      <li><span class="t" data-en="Ranking results are cached in memory and cleared after each collection.">순위 결과를 메모리에 캐시하고, 수집이 끝날 때마다 비웁니다.</span></li>
+      <li><span class="t" data-en="The hot sort reads only the columns it needs instead of whole snapshot rows.">핫 정렬이 스냅샷 행 전체 대신 필요한 컬럼만 읽습니다.</span></li>
+      <li><span class="t" data-en="Each ranking sort is now a separate strategy class.">순위 정렬마다 따로 전략 클래스로 나눴습니다.</span></li>
+      <li><span class="t" data-en="The build version comes from git tags, so &lt;code&gt;/status&lt;/code&gt; shows the deployed commit.">빌드 버전을 git 태그에서 가져와서 <code>/status</code>에 배포된 커밋이 보입니다.</span></li>
+      <li><span class="t" data-en="The monthly view shows how many days of data it actually covers until 30 days are collected.">30일치가 모이기 전까지 월간 화면에 실제로 몇 일치 데이터인지 보여 줍니다.</span></li>
+      <li><span class="t" data-en="Only the latest search request updates the results, so a slow earlier response no longer replaces them.">가장 마지막 검색 요청만 결과를 바꿔서, 늦게 온 이전 응답이 결과를 덮어쓰지 않습니다.</span></li>
+      <li><span class="t" data-en="The star chart spaces points by date, so gaps in collection are drawn to scale.">별 추이 그래프가 날짜 간격대로 점을 찍어서, 수집이 빠진 기간도 실제 길이로 그려집니다.</span></li>
+      <li><span class="t" data-en="&lt;code&gt;/status&lt;/code&gt; now reports the latest data date, the last successful collection time and whether the data is stale (no successful collection for 26 hours). The footer shows a delay notice when it is stale."><code>/status</code>가 최신 데이터 날짜, 마지막 수집 성공 시각, 데이터가 오래됐는지(26시간 동안 수집 성공이 없음)를 알려 줍니다. 오래됐으면 푸터에 지연 안내가 뜹니다.</span></li>
+      <li><span class="t" data-en="Collection reads snapshots in batches instead of one query per repository.">수집할 때 리포마다 쿼리를 하나씩 보내지 않고 스냅샷을 묶어서 읽습니다.</span></li>
+      <li><span class="t" data-en="Repository detail results are cached and cleared after each collection.">리포 상세 결과를 캐시하고, 수집이 끝날 때마다 비웁니다.</span></li>
+    </ul>
+    <h3><span class="t" data-en="Fixes">수정</span></h3>
+    <ul>
+      <li><span class="t" data-en="The daily pick is held when more than 5% of repositories failed to collect, and is picked after a later collection passes.">리포 수집 실패가 5%를 넘으면 오늘의 픽을 보류하고, 이후 수집이 통과하면 고릅니다.</span></li>
+      <li><span class="t" data-en="GitHub requests time out (10 s to connect, 30 s to read), so a stalled response no longer blocks collection.">GitHub 요청에 시간 제한(연결 10초, 읽기 30초)을 둬서, 멈춘 응답이 수집을 막지 않습니다.</span></li>
+      <li><span class="t" data-en="The search index is rebuilt after manual collections too.">수동 수집 뒤에도 검색 색인을 다시 만듭니다.</span></li>
+      <li><span class="t" data-en="Collection runs left as running by a restart are closed as failed on startup.">재시작 때문에 실행 중으로 남은 수집 기록을 시작할 때 실패로 닫습니다.</span></li>
+    </ul>
+    <h3><span class="t" data-en="Operations">운영</span></h3>
+    <ul>
+      <li><span class="t" data-en="The site is served over HTTPS.">사이트를 HTTPS로 제공합니다.</span></li>
+      <li><span class="t" data-en="Backups, deploys and collections send Slack notifications.">백업, 배포, 수집 때 Slack 알림을 보냅니다.</span></li>
+      <li><span class="t" data-en="CI and the image build are skipped when only Markdown files or &lt;code&gt;docs/&lt;/code&gt; change.">마크다운 파일이나 <code>docs/</code>만 바뀌면 CI와 이미지 빌드를 건너뜁니다.</span></li>
+      <li><span class="t" data-en="CI can also be run by hand from the Actions tab, so an image that was not tagged &lt;code&gt;latest&lt;/code&gt; can be rebuilt without a new commit.">Actions 탭에서 CI를 직접 돌릴 수 있어서, <code>latest</code> 태그가 안 붙은 이미지를 새 커밋 없이 다시 만들 수 있습니다.</span></li>
+      <li><span class="t" data-en="The restore rehearsal exits with 2 when the backup was restored but row counts could not be compared (no &lt;code&gt;.counts&lt;/code&gt; file), so an unchecked restore is no longer reported as success. &lt;code&gt;ALLOW_NO_COUNTS=1&lt;/code&gt; allows it for old backups.">복구 리허설이 복구는 됐지만 행 수를 비교하지 못했으면(<code>.counts</code> 파일 없음) 2로 끝나서, 확인 안 된 복구를 성공으로 보고하지 않습니다. 옛 백업은 <code>ALLOW_NO_COUNTS=1</code>로 허용합니다.</span></li>
+      <li><span class="t" data-en="After a rollback, the deploy script checks that &lt;code&gt;/status&lt;/code&gt; responds with the version that was running before the deploy, and reports a failed restart or no response separately.">롤백한 뒤 배포 스크립트가 <code>/status</code>가 배포 전 버전으로 응답하는지 확인하고, 재시작 실패와 무응답을 따로 알립니다.</span></li>
+    </ul>
+    <h3><span class="t" data-en="Security">보안</span></h3>
+    <ul>
+      <li><span class="t" data-en="The container runs as a non-root user with a read-only filesystem, no Linux capabilities and &lt;code&gt;no-new-privileges&lt;/code&gt;.">컨테이너를 root가 아닌 사용자, 읽기 전용 파일 시스템, Linux capability 없음, <code>no-new-privileges</code>로 실행합니다.</span></li>
+      <li><span class="t" data-en="Nginx sends security headers (HSTS, &lt;code&gt;X-Content-Type-Options&lt;/code&gt;, &lt;code&gt;X-Frame-Options&lt;/code&gt;, &lt;code&gt;Referrer-Policy&lt;/code&gt;, CSP) and hides its version.">Nginx가 보안 헤더(HSTS, <code>X-Content-Type-Options</code>, <code>X-Frame-Options</code>, <code>Referrer-Policy</code>, CSP)를 보내고 버전을 숨깁니다.</span></li>
+      <li><span class="t" data-en="The MySQL health check no longer needs the password.">MySQL 상태 확인에 비밀번호가 더는 필요 없습니다.</span></li>
+      <li><span class="t" data-en="Request values are normalized before caching (&lt;code&gt;limit&lt;/code&gt;, future dates), so changing them no longer bypasses the cache.">요청 값(<code>limit</code>, 미래 날짜)을 캐시 전에 정리해서, 값을 바꿔 캐시를 우회할 수 없습니다.</span></li>
+      <li><span class="t" data-en="Search languages longer than 50 characters and repository paths longer than GitHub allows are rejected.">50자를 넘는 검색 언어와 GitHub 허용 길이를 넘는 리포 경로를 거부합니다.</span></li>
+      <li><span class="t" data-en="The CLI removes terminal control characters from repository descriptions before printing.">CLI가 리포 설명을 출력하기 전에 터미널 제어 문자를 지웁니다.</span></li>
+      <li><span class="t" data-en="A warning is logged when no GitHub token is set.">GitHub 토큰이 없으면 경고를 로그에 남깁니다.</span></li>
+      <li><span class="t" data-en="CI uses read-only token permissions by default, pins Actions to commit hashes, scans the image for vulnerabilities, checks shell scripts with ShellCheck and has job time limits. CodeQL now also covers TypeScript and workflow files.">CI가 기본으로 읽기 전용 토큰 권한을 쓰고, Actions를 커밋 해시로 고정하고, 이미지 취약점을 검사하고, ShellCheck로 셸 스크립트를 검사하고, 작업 시간 제한을 둡니다. CodeQL이 TypeScript와 워크플로 파일도 검사합니다.</span></li>
+    </ul>
+  </details>
+  <details class="release" id="v0-6-0">
+    <summary class="release-head"><span class="caret" aria-hidden="true"></span><h2>0.6.0</h2><span class="release-date-inline">2026-12-06</span><a class="badge-soft" href="https://github.com/Hiyuuna/trendtaker/releases/tag/v0.6.0" style="margin-left:auto">GitHub</a></summary>
     <h3><span class="t" data-en="Features">새로운 기능</span></h3>
     <ul>
       <li><span class="t" data-en="Added this week&#x27;s trending topics (&lt;code&gt;/trending/topics&lt;/code&gt;) and a tab for them in the web UI. Repositories in the weekly top 100 that share at least 2 topics are grouped with Union-Find, and each group is named after its most shared topic.">이번 주 트렌딩 토픽(<code>/trending/topics</code>)과 웹 UI 탭을 추가했습니다. 주간 상위 100개 중 토픽을 2개 이상 공유하는 레포를 Union-Find로 묶고, 각 묶음은 가장 많이 겹치는 토픽 이름을 붙입니다.</span></li>
