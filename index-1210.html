@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko" data-title-ko="Hiyuuna · Developer" data-title-en="Hiyuuna · Developer">
+<head>
+<meta charset="UTF-8">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="style.css">
+<title>Hiyuuna · Developer</title>
+<meta name="description" content="Hiyuuna의 iOS 앱 지원 페이지와 프로젝트 모음">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Hiyuuna">
+<meta property="og:title" content="Hiyuuna · Developer">
+<meta property="og:description" content="Hiyuuna의 iOS 앱 지원 페이지와 프로젝트 모음">
+<meta property="og:url" content="https://hiyuuna.github.io/">
+<meta property="og:image" content="https://hiyuuna.github.io/og-image.png?v=2">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>try{var t=localStorage.getItem('site-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <a class="brand" href="./">Hiyuuna</a>
+  <nav class="menu"><a class="on" href="#projects"><span class="t" data-en="Projects">프로젝트</span></a><a href="#apps"><span class="t" data-en="Apps">앱</span></a><a href="#contact"><span class="t" data-en="Contact">문의</span></a><button type="button" class="theme-btn" aria-label="Toggle dark mode"><span class="t" data-en="Dark">다크</span></button><button type="button" class="lang-btn" aria-label="Change language"><span class="lang-ko">KO</span><span class="lang-sep">|</span><span class="lang-en">EN</span></button></nav>
+</div></header>
+<div class="layout">
+<aside class="sidebar">
+  <div class="side-group"><p class="side-title">Hiyuuna</p>
+    <a href="#projects"><span class="t" data-en="Projects">프로젝트</span></a>
+    <a href="#apps"><span class="t" data-en="Apps">앱</span></a>
+    <a href="#contact"><span class="t" data-en="Contact">문의</span></a>
+  </div>
+  <div class="side-group"><p class="side-title">trendtaker</p>
+    <a href="trendtaker/changelog.html"><span class="t" data-en="Release notes">릴리스 노트</span></a>
+    <a href="https://github.com/Hiyuuna/trendtaker">GitHub</a>
+    <a href="trendtaker/"><span class="t" data-en="App support">앱 지원</span></a>
+  </div>
+  <div class="side-group"><p class="side-title">demo01</p>
+    <a href="demo01/"><span class="t" data-en="Support">지원</span></a>
+    <a href="demo01/privacy.html"><span class="t" data-en="Privacy Policy">개인정보 처리방침</span></a>
+  </div>
+</aside>
+<main class="content">
+  <p class="crumb">Hiyuuna</p>
+  <h1>Hiyuuna</h1>
+  <p class="lead">Developer</p>
+
+  <section id="projects">
+    <h2><span class="t" data-en="Projects">프로젝트</span></h2>
+    <h3>trendtaker</h3>
+    <p><span class="t" data-en="A service that turns daily GitHub repository metrics into period rankings, rising repositories and topic trends.">매일 쌓은 GitHub 리포 지표로 기간별 순위, 급상승, 토픽 흐름을 보여 주는 서비스입니다.</span></p>
+    <p class="meta">Kotlin · Spring Boot · Lucene · MySQL · React</p>
+    <p><a href="https://github.com/Hiyuuna/trendtaker"><img src="trendtaker-card.svg" alt="trendtaker" width="650" style="max-width:100%;height:auto"></a></p>
+    <p style="max-width:650px">📎 <a href="https://github.com/Hiyuuna/trendtaker">trendtaker</a> — <span class="t" data-en="Source code on GitHub">GitHub 소스 코드</span></p>
+    <ul style="list-style:none;margin:-6px 0 0 1.6em;padding-left:0;max-width:calc(650px - 1.6em)">
+      <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="vertical-align:-2px;color:var(--sub)"><path d="m.427 1.927 1.215 1.215a8.002 8.002 0 1 1-1.6 5.685.75.75 0 1 1 1.493-.154 6.5 6.5 0 1 0 1.18-4.458l1.358 1.358A.25.25 0 0 1 3.896 6H.25A.25.25 0 0 1 0 5.75V2.104a.25.25 0 0 1 .427-.177ZM7.75 4a.75.75 0 0 1 .75.75v2.992l2.028.812a.75.75 0 0 1-.557 1.392l-2.5-1A.751.751 0 0 1 7 8.25v-3.5A.75.75 0 0 1 7.75 4Z"></path></svg> <a href="trendtaker/changelog.html"><span class="t" data-en="Release notes">릴리스 노트</span></a> — <span class="t" data-en="Read the changes in each version">버전별 변경사항을 읽을 수 있습니다</span></li>
+      <li><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor" style="vertical-align:-2px;color:var(--sub)"><path d="M1 7.775V2.75C1 1.784 1.784 1 2.75 1h5.025c.464 0 .91.184 1.238.513l6.25 6.25a1.75 1.75 0 0 1 0 2.474l-5.026 5.026a1.75 1.75 0 0 1-2.474 0l-6.25-6.25A1.752 1.752 0 0 1 1 7.775Zm1.5 0c0 .066.026.13.073.177l6.25 6.25a.25.25 0 0 0 .354 0l5.025-5.025a.25.25 0 0 0 0-.354l-6.25-6.25a.25.25 0 0 0-.177-.073H2.75a.25.25 0 0 0-.25.25ZM6 5a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"></path></svg> <a href="trendtaker/changelog.html#v0-7-0"><span class="t" data-en="Latest release: v0.7.0 (2026-12-09)">최신 릴리스: v0.7.0 (2026-12-09)</span></a> — <span class="t" data-en="Repository detail view, new repos filter, weekly language ranking, display language switch (KO, EN), and HTTPS">리포 상세 화면, 새 리포 필터, 주간 언어 순위, 화면 언어 전환(KO, EN), HTTPS 적용</span></li>
+      <li class="meta" style="font-size:0.85em;margin-top:4px"><span class="t" data-en="On GitHub:">GitHub에서 보기:</span> <a href="https://github.com/Hiyuuna/trendtaker/blob/main/CHANGELOG.md">CHANGELOG.md</a>, <a href="https://github.com/Hiyuuna/trendtaker/releases"><span class="t" data-en="Releases">릴리스</span></a></li>
+    </ul>
+    <p class="meta" style="margin-top:10px"><span class="t" data-en="Live site:">운영 중인 사이트:</span> <a href="https://trendtaker.dev">trendtaker.dev</a></p>
+  </section>
+
+  <section id="apps">
+    <h2><span class="t" data-en="Apps">앱</span></h2>
+    <h3><svg aria-hidden="true" width="26" height="26" viewBox="0 0 64 64" style="vertical-align:-4px;margin-right:8px"><defs><linearGradient id="tt-app-brand" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4dabf7"/><stop offset="1" stop-color="#38d9a9"/></linearGradient></defs><polygon points="6,58 6,44 20,31 34,36 58,10 58,58" fill="url(#tt-app-brand)"/><polyline points="6,44 20,31 34,36 58,10" fill="none" stroke="#38d9a9" stroke-width="4.5"/></svg>trendtaker</h3>
+    <p><span class="t" data-en="The macOS desktop app is coming soon.">macOS 데스크톱 앱 출시 준비 중입니다.</span></p>
+    <p class="meta">macOS · iOS</p>
+    <ul class="toc">
+      <li><a href="trendtaker/"><span class="t" data-en="Support">지원</span></a></li>
+    </ul>
+    <h3>demo01</h3>
+    <p><span class="t" data-en="Coming soon.">출시 준비 중입니다.</span></p>
+    <p class="meta">iOS</p>
+    <ul class="toc">
+      <li><a href="demo01/"><span class="t" data-en="Support">지원</span></a></li>
+      <li><a href="demo01/privacy.html"><span class="t" data-en="Privacy Policy">개인정보 처리방침</span></a></li>
+      <li><a href="demo01/changelog.html"><span class="t" data-en="Release notes">업데이트 내역</span></a></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <h2><span class="t" data-en="Contact">문의</span></h2>
+    <p class="field"><span class="k"><span class="t" data-en="Email">이메일</span></span><code>yoondev@icloud.com</code><button type="button" class="copy-btn" data-copy="yoondev@icloud.com"><span class="t" data-en="Copy">복사</span></button></p>
+    <p><span class="t" data-en="If you have any questions about an app, send me an email. I usually reply within 2–3 business days.">앱 사용 중 궁금한 점이 있으면 이메일로 알려 주세요. 영업일 기준 2~3일 안에 답변드려요.</span></p>
+    <p><a href="mailto:yoondev@icloud.com"><span class="t" data-en="Send email">이메일 보내기</span></a></p>
+  </section>
+</main>
+</div>
+<footer class="footer"><div class="footer-in">
+  <div><h4>Hiyuuna</h4><a href="#projects"><span class="t" data-en="Projects">프로젝트</span></a><a href="#apps"><span class="t" data-en="Apps">앱</span></a><a href="#contact"><span class="t" data-en="Contact">문의</span></a></div>
+  <div><h4>trendtaker</h4><a href="trendtaker/"><span class="t" data-en="App support">앱 지원</span></a></div>
+  <div><h4>demo01</h4><a href="demo01/"><span class="t" data-en="Support">지원</span></a><a href="demo01/privacy.html"><span class="t" data-en="Privacy Policy">개인정보 처리방침</span></a></div>
+  <div><h4><span class="t" data-en="Contact">문의</span></h4><a href="mailto:yoondev@icloud.com"><span class="t" data-en="Email">이메일</span></a></div>
+  <p class="copy">© 2026 Hiyuuna</p>
+</div></footer>
+<script src="script.js"></script>
+</body>
+</html>
